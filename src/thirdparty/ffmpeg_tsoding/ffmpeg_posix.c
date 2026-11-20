@@ -58,7 +58,7 @@ FFMPEG *ffmpeg_start_rendering(const char *output_path, size_t width, size_t hei
 
         int ret = execlp("ffmpeg",
             "ffmpeg",
-            "-hide_banner"
+            "-hide_banner",
             "-loglevel", "verbose",
             "-y",
 

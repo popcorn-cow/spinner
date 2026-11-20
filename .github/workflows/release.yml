@@ -26,9 +26,6 @@ jobs:
           - platform: macos-arm64
             runner: macos-15
             archive: tar.gz
-          - platform: macos-x86_64
-            runner: macos-15-intel
-            archive: tar.gz
 
     steps:
       - name: Check out source
@@ -79,13 +76,11 @@ jobs:
         run: |
           set -euxo pipefail
           mkdir -p bin
-          clang --version
           brew list --versions raylib pkg-config
           pkg-config --modversion raylib
           pkg-config --cflags --libs raylib
           make macos RELEASE=1 \
             CC_MACOS=clang \
-            CFLAGS="-std=c99 -D_POSIX_C_SOURCE=200809L -Wall -Wextra" \
             MACOS_LIBS="$(pkg-config --libs raylib) -framework Cocoa -framework OpenGL -framework IOKit -framework CoreAudio -framework CoreVideo -framework QuartzCore"
 
       - name: Build Windows release
