@@ -8,15 +8,15 @@ CFLAGS       ?= -std=c99 -Wall -Wextra
 RELEASE      ?= 0
 
 ifeq ($(RELEASE),1)
-MODE_CFLAGS  ?= -O2
+MODE_CFLAGS  ?= -O2 -s
 MODE_SUFFIX  := -release
 else
-MODE_CFLAGS  ?= -g -O0 -ggdb
+MODE_CFLAGS  ?= -g -O0
 MODE_SUFFIX  :=
 endif
 
 # Windows (w64devkit + Raylib, matching the VS Code task).
-CC_WINDOWS      ?= gcc.exe  # change these if you have them in different directories
+CC_WINDOWS      ?= C:/raylib/w64devkit/bin/gcc.exe  # change these if you have them in different directories
 RAYLIB_WINDOWS  ?= C:/raylib/raylib/src
 WINDOWS_CFLAGS  ?= $(CFLAGS)
 WINDOWS_CPPFLAGS?= -I$(RAYLIB_WINDOWS) -I./inc
@@ -32,7 +32,7 @@ LINUX_LDFLAGS  ?= $(shell pkg-config --libs-only-L raylib 2>/dev/null) -L./lib/g
 LINUX_LIBS     ?= $(shell pkg-config --libs raylib 2>/dev/null) -l:libraylib.a -lm -lpthread -lrt -lX11 #-llua55
 
 CC_MACOS       ?= clang
-MACOS_CFLAGS   ?= $(CFLAGS)
+MACOS_CFLAGS   ?= $(CFLAGS) -arch x86_64 -arch arm64 -D_POSIX_C_SOURCE=200809L
 MACOS_CPPFLAGS ?= $(shell pkg-config --cflags raylib 2>/dev/null) -I./inc
 MACOS_LDFLAGS  ?= $(shell pkg-config --libs-only-L raylib 2>/dev/null) -L./lib/mac
 MACOS_LIBS     ?= $(shell pkg-config --libs raylib 2>/dev/null) -framework Cocoa -framework OpenGL -framework IOKit -framework CoreVideo #-llua55

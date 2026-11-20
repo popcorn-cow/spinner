@@ -1,6 +1,7 @@
 # Spinner
 
 A utility to display your favorite logo and spin it around.
+[![Release Archives](https://github.com/popcorn-cow/spinner/actions/workflows/release.yml/badge.svg)](https://github.com/popcorn-cow/spinner/actions/workflows/release.yml)
 
 ## How to use it
 
