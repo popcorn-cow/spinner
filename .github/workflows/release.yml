@@ -26,6 +26,9 @@ jobs:
           - platform: macos-arm64
             runner: macos-15
             archive: tar.gz
+          - platform: macos-x86_64
+            runner: macos-15-intel
+            archive: tar.gz
 
     steps:
       - name: Check out source

@@ -3,7 +3,7 @@ APP          ?= spinner
 BUILD_DIR    ?= bin
 SOURCES_THIRDPARTY ?= $(wildcard src/thirdparty/*/*.c)
 SOURCES      ?= $(wildcard src/*.c)
-HEADERS      ?= $(wildcard inc/*.h)
+# HEADERS      ?= $(wildcard inc/*.h)
 CFLAGS       ?= -std=c99 -Wall -Wextra
 RELEASE      ?= 0
 
@@ -32,7 +32,7 @@ LINUX_LDFLAGS  ?= $(shell pkg-config --libs-only-L raylib 2>/dev/null) -L./lib/g
 LINUX_LIBS     ?= $(shell pkg-config --libs raylib 2>/dev/null) -l:libraylib.a -lm -lpthread -lrt -lX11 #-llua55
 
 CC_MACOS       ?= clang
-MACOS_CFLAGS   ?= $(CFLAGS) -arch x86_64 -arch arm64 -D_POSIX_C_SOURCE=200809L
+MACOS_CFLAGS   ?= $(CFLAGS) -D_POSIX_C_SOURCE=200809L
 MACOS_CPPFLAGS ?= $(shell pkg-config --cflags raylib 2>/dev/null) -I./inc
 MACOS_LDFLAGS  ?= $(shell pkg-config --libs-only-L raylib 2>/dev/null) -L./lib/mac
 MACOS_LIBS     ?= $(shell pkg-config --libs raylib 2>/dev/null) -framework Cocoa -framework OpenGL -framework IOKit -framework CoreVideo #-llua55
@@ -66,13 +66,15 @@ mac macos:
 build:
 	$(MAKE) --no-print-directory $(TARGET) CC="$(CC)" CPPFLAGS="$(CPPFLAGS)" CFLAGS="$(CFLAGS)" LDFLAGS="$(LDFLAGS)" LDLIBS="$(LDLIBS)"
 
+
+
 $(BUILD_DIR)/$(APP).exe: icon.o $(SOURCES) $(SOURCES_THIRDPARTY) $(HEADERS)
-# 	mkdir bin/
+	mkdir -p bin/
 	windres icon.rc -O coff -o icon.o
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(SOURCES) $(SOURCES_THIRDPARTY) icon.o -o "$@" $(LDFLAGS) $(LDLIBS)
 
 $(BUILD_DIR)/$(APP)-release.exe: $(SOURCES) $(SOURCES_THIRDPARTY) $(HEADERS)
-# 	mkdir bin/
+	mkdir -p bin/
 	windres icon.rc -O coff -o icon.o
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(SOURCES) $(SOURCES_THIRDPARTY) icon.o -o "$@" $(LDFLAGS) $(LDLIBS)
 
@@ -84,7 +86,7 @@ $(BUILD_DIR)/$(APP)-loonix-release.exe: $(SOURCES) $(HEADERS) $(SOURCES_THIRDPAR
 	mkdir -p bin/
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(SOURCES) $(SOURCES_THIRDPARTY) -o "$@" $(LDFLAGS) $(LDLIBS)
 
-$(BUILD_DIR)/$(APP)-macos: $(SOURCES) $(HEADERS) $(SOURCES_THIRDPARTY)
+$(BUILD_DIR)/$(APP)-macos: $(SOURCES) $(SOURCES_THIRDPARTY) $(HEADERS)
 	mkdir -p bin/
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(SOURCES) $(SOURCES_THIRDPARTY) -o "$@" $(LDFLAGS) $(LDLIBS)
 
@@ -93,11 +95,11 @@ $(BUILD_DIR)/$(APP)-macos-release: $(SOURCES) $(SOURCES_THIRDPARTY) $(HEADERS)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(SOURCES) $(SOURCES_THIRDPARTY) -o "$@" $(LDFLAGS) $(LDLIBS)
 
 clean:
-	ifeq ($(OS),Windows_NT)
-		del /f $(BUILD_DIR)\*
-	else
+# 	ifeq ($(OS),Windows_NT)
+# 		del /f $(BUILD_DIR)\*
+# 	else
 		rm -f $(BUILD_DIR)/*
-	endif
+# 	endif
 run:
 	$(BUILD_DIR)/$(APP)*$(MODE_SUFFIX).*
 	

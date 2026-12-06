@@ -59,6 +59,7 @@ misrepresented as being the original software.
     |__________________________________________|
 */
 
+#include <stddef.h>
 #ifndef TINYFILEDIALOGS_H
 #define TINYFILEDIALOGS_H
 

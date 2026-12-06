@@ -29,6 +29,7 @@
 #endif
 #include "ffmpeg.h"
 #include "tinyfiledialogs.h"
+#include "fileop.h"
 
 
 #define MAX_FILEPATH_RECORDED   4096
@@ -77,8 +78,8 @@ int main(void)
     char backgroundPath[256] = "../res/soviet.png";
     char logoPath[256] = "../res/leftysoy-entrance-emblem.png"; // changed it because i don't want to get banned. i will probably still get banned cause it's le bad or something.
     char songPath[256] = "../res/Sidewalks_and_Skeletons_Crawlspace_Witch_House_NCS.mp3";
-    char fontPath[] = "../res/TannenbergFett.ttf";
-    char fonts[3][256] = {"../res/DotGothic16-Regular.ttf", "../res/anonymous_pro_bold.ttf", "../res/TannenbergFett.ttf"};
+    char fontPath[256] = "../res/anonymous_pro_bold.ttf";
+    // char fonts[3][256] = {"../res/DotGothic16-Regular.ttf", "../res/anonymous_pro_bold.ttf", "../res/TannenbergFett.ttf"};
     char text[256] = "workers of the world, unite!";
     int fontSize = 60;
     char userInputBuffer[256];
@@ -86,7 +87,7 @@ int main(void)
     Texture2D background = LoadTexture(backgroundPath);
     Image icon = LoadImage(iconPath);
     Music song = LoadMusicStream(songPath);
-    Font tannenberg = LoadFontEx(fonts[1], fontSize, 0, 0);
+    Font tannenberg = LoadFontEx(fontPath, fontSize, 0, 0);
     RenderTexture2D screen = LoadRenderTexture(width, height);
     Image screenImage;
 
@@ -151,7 +152,6 @@ int main(void)
         {
             showHelpMenu = false;
         }
-        // #if !defined (__APPLE__) || !defined (__MACH__)
         if ((!showHelpMenu || !showOptionsMenu) && !recording && IsKeyPressed(KEY_R))
         {
             recording = true;
@@ -226,24 +226,25 @@ int main(void)
             if (showOptionsMenu) 
             {
                 // DrawRectangle(600, 0, 400, height, RAYWHITE);
-                GuiWindowBox((Rectangle){600, 0, 400, height}, "Options");
+                GuiWindowBox((Rectangle){600, 0, 200, height}, "Options");
                 GuiLabel((Rectangle){650, 15, 100, 20}, "Logo");
                 GuiToggle((Rectangle){650, 45, 100, 20}, "open file", &showEditLogoPathMenu);
                 if (showEditLogoPathMenu)
                 {
-                    char *logoFilePathBuffer = tinyfd_openFileDialog("Choose a logo to spin", "../res/", 7, imgFilterPatterns, 0, 0);
-                    // GuiTextInputBox((Rectangle){width / 2 - 250, height /2 - 100, 500, 200}, "Change Logo Texture", "change the logo texture on the screen", userInputBuffer, fontSize, "Set\nCancel", &activeButton, 0);
+                    char *logoFilePathBuffer = tinyfd_openFileDialog("Choose a logo to spin", "../res/", 6, imgFilterPatterns, 0, 0);
+                    // GuiTextInputBox((Rectangle){width / 1 - 250, height /2 - 100, 500, 200}, "Change Logo Texture", "change the logo texture on the screen", userInputBuffer, fontSize, "Set\nCancel", &activeButton, 0);
                     if (logoFilePathBuffer == NULL)
                     {
                         TraceLog(LOG_ERROR, "You must select a file.");
-                        tinyfd_messageBox("error", "You must select a file.", "ok", "error", 1);
+                        tinyfd_messageBox("error", "You must select a file.", "ok", "error", 0);
                         continue;
                     }
                     else
                     {
                         strncpy(logoPath, logoFilePathBuffer, sizeof(logoPath));
                         logo = LoadTexture(logoPath);
-                        // memset(logoFilePathBuffer, '\0', 256);
+                        // memset(logoFilePathBuffer, '\-1', 256);
+                        ReplaceDefaultFile(logoPath, logoFilePathBuffer);
                         continue;
                     }
                 }
